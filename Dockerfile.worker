@@ -1,18 +1,43 @@
 # Worker image for Vercel Daemons (see "daemons" in vercel.json).
 #
-# The worker runs raw TypeScript through tsx, so it needs the source tree, the
-# generated Prisma client and tsconfig.json for the `@/*` alias. It does not
-# need `next build`, which is what the main Dockerfile spends its time on.
-FROM node:24-slim
+# Two stages, so the image Vercel keeps for every deploy holds only what the
+# worker runs. The build stage installs everything, generates the Prisma client
+# and bundles worker/dm-worker.ts (the `@/*` alias and the generated client
+# included) into one ESM file. The runtime stage installs only the packages
+# that bundle still imports, pinned to the versions the lockfile resolved:
+# no Next, React, TypeScript, Prisma CLI or test tooling.
+
+FROM node:24-slim AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-# tsx and prisma are devDependencies, so install before setting NODE_ENV.
 RUN npm ci
 
 COPY . .
 RUN npx prisma generate
 
+RUN npx esbuild worker/dm-worker.ts \
+      --bundle --platform=node --format=esm --target=node24 \
+      --packages=external --outfile=dist/worker.mjs
+
+# The packages the bundle imports. If the worker starts importing a new
+# package, add it here, or the container fails at start with
+# ERR_MODULE_NOT_FOUND naming it.
+RUN node -e ' \
+  const pkgs = ["@ai-sdk/anthropic", "@prisma/adapter-pg", "@prisma/client", "ai", "bullmq", "ioredis", "zod"]; \
+  const dependencies = {}; \
+  for (const p of pkgs) dependencies[p] = require("./node_modules/" + p + "/package.json").version; \
+  require("fs").writeFileSync("dist/package.json", JSON.stringify({ name: "tessera-worker", private: true, type: "module", dependencies }, null, 2)); \
+'
+
+FROM node:24-slim
+WORKDIR /app
 ENV NODE_ENV=production
+
+COPY --from=build /app/dist/package.json ./
+RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
+
+COPY --from=build /app/dist/worker.mjs ./
+
 # One process, so SIGTERM from a rollout reaches the worker's own handler.
-CMD ["node", "--import", "tsx", "worker/dm-worker.ts"]
+CMD ["node", "worker.mjs"]
