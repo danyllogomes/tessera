@@ -4,7 +4,7 @@
 # worker runs. The build stage installs everything, generates the Prisma client
 # and bundles worker/dm-worker.ts (the `@/*` alias and the generated client
 # included) into one ESM file. The runtime stage installs only the packages
-# that bundle still imports, pinned to the versions the lockfile resolved:
+# that bundle still imports, at the versions package-lock.json resolved:
 # no Next, React, TypeScript, Prisma CLI or test tooling.
 
 FROM node:24-slim AS build
@@ -27,15 +27,18 @@ RUN node -e ' \
   const pkgs = ["@ai-sdk/anthropic", "@prisma/adapter-pg", "@prisma/client", "ai", "bullmq", "ioredis", "zod"]; \
   const dependencies = {}; \
   for (const p of pkgs) dependencies[p] = require("./node_modules/" + p + "/package.json").version; \
-  require("fs").writeFileSync("dist/package.json", JSON.stringify({ name: "tessera-worker", private: true, type: "module", dependencies }, null, 2)); \
+  require("fs").writeFileSync("dist/package.json", JSON.stringify({ name: "tessera", private: true, type: "module", dependencies }, null, 2)); \
 '
 
 FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production
 
+# The repository's lockfile goes along, so every package, transitive ones
+# included, keeps the version it resolved there; npm only drops the rest.
 COPY --from=build /app/dist/package.json ./
-RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force
+COPY --from=build /app/package-lock.json ./
+RUN npm install --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
 
 COPY --from=build /app/dist/worker.mjs ./
 
