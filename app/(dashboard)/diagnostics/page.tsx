@@ -136,8 +136,8 @@ export default function DiagnosticsPage() {
   if (loading && !data) {
     return (
       <div className="space-y-6" aria-busy="true">
-        <div className="loading-block h-[104px] rounded-[10px] bg-stone" />
-        <div className="loading-block h-64 rounded-[10px] bg-stone" />
+        <div className="loading-block h-[104px] rounded-[14px] bg-stone" />
+        <div className="loading-block h-64 rounded-[14px] bg-stone" />
       </div>
     );
   }

@@ -74,7 +74,7 @@ export default function OverviewPage() {
   if (loading) {
     return (
       <div className="space-y-8" aria-busy="true">
-        <div className="loading-block h-[76px] max-w-2xl rounded-[10px] bg-stone" />
+        <div className="loading-block h-[76px] max-w-2xl rounded-[14px] bg-stone" />
         <div className="mosaic grid-cols-2 sm:grid-cols-3 xl:grid-cols-6">
           {[...Array(6)].map((_, i) => (
             <div key={i} className="min-h-[104px] px-5 py-4">
@@ -136,7 +136,7 @@ export default function OverviewPage() {
       </div>
 
       {!insightsAvailable && (
-        <div className="panel border-l-[3px] border-l-warning p-5">
+        <div className="panel border-warning/50 p-5">
           <p className="text-sm text-foreground">
             {t("Views, reach, saved and shares need the insights permission.")}
           </p>

@@ -176,7 +176,7 @@ function AiPen({
         </svg>
       </button>
       {open && (
-        <span className="rise absolute right-0 top-full z-10 mt-1.5 block w-72 max-w-[80vw] rounded-[10px] border border-border-hover bg-surface p-3 text-left font-normal shadow-[var(--shadow-float)]">
+        <span className="absolute right-0 top-full z-10 mt-1.5 block w-72 max-w-[80vw] rounded-[16px] glass-pop pop-in origin-top-right p-3 text-left font-normal">
           <input
             autoFocus
             value={brief}
@@ -263,7 +263,7 @@ function Bubble({ role, children, faded }: { role: "LEAD" | "SDR"; children: Rea
   return (
     <div className={`flex ${role === "SDR" ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[85%] whitespace-pre-wrap rounded-[10px] px-3.5 py-2 text-sm leading-5 ${
+        className={`max-w-[85%] whitespace-pre-wrap rounded-[14px] px-3.5 py-2 text-sm leading-5 ${
           role === "SDR" ? "rounded-br-md bg-foreground text-background" : "rounded-bl-md bg-surface-hover text-foreground"
         } ${faded ? "opacity-60" : ""}`}
       >
@@ -418,7 +418,7 @@ export default function SdrPage() {
   return (
     <div className="rise space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div role="tablist" className="flex gap-1 rounded-[10px] bg-surface-hover p-1">
+        <div role="tablist" className="flex gap-1 rounded-[14px] bg-surface-hover p-1">
           {TABS.map(([id, label]) => (
             <button
               key={id}
@@ -483,7 +483,7 @@ export default function SdrPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-[10px] border border-border px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-[14px] border border-border px-4 py-3">
               <div>
                 <p className="text-sm font-semibold">{t("Proactive mode")}</p>
                 <p className="mt-0.5 text-xs text-muted">{t("Follows up, reminds and answers comments by itself.")}</p>
@@ -491,7 +491,7 @@ export default function SdrPage() {
               <Switch aria-label={t("Proactive mode")} checked={agent.proactive} disabled={!canManage} onChange={(value) => edit({ proactive: value })} />
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-[10px] border border-border px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-[14px] border border-border px-4 py-3">
               <div>
                 <p className="text-sm font-semibold">{t("Ask for WhatsApp")}</p>
                 <p className="mt-0.5 text-xs text-muted">{t("Before handing over, asks for the lead's number to send to the seller and the CRM.")}</p>
@@ -725,7 +725,7 @@ export default function SdrPage() {
               </label>
             )}
 
-            <div className="mt-4 min-h-56 flex-1 space-y-2.5 rounded-[10px] bg-background p-3.5">
+            <div className="mt-4 min-h-56 flex-1 space-y-2.5 rounded-[14px] bg-background p-3.5">
               {chat.length === 0 && (
                 <p className="py-14 text-center text-sm text-muted">{t("Say hi to start the conversation.")}</p>
               )}
@@ -757,7 +757,7 @@ export default function SdrPage() {
             </div>
 
             {chatTurn && (
-              <div className="mt-3 rounded-[10px] border border-border p-3.5 text-xs">
+              <div className="mt-3 rounded-[14px] border border-border p-3.5 text-xs">
                 <span className={`tag ${STATUS[chatTurn.status]?.tone ?? ""}`}>
                   {t(STATUS[chatTurn.status]?.label ?? "In conversation")}
                 </span>

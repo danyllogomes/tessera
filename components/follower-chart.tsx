@@ -68,7 +68,7 @@ function ChartTooltip({
   const point = payload[0].payload;
 
   return (
-    <div className="rounded-lg border border-border-hover bg-surface px-3 py-2 text-xs shadow-[var(--shadow-float)]">
+    <div className="rounded-[12px] glass-pop px-3 py-2 text-xs">
       <p className="text-muted">{formatDay(point.date, locale)}</p>
       <p className="mt-1 font-semibold text-foreground">
         {point.followers.toLocaleString(locale)} {t("followers")}

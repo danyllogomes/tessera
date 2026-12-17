@@ -223,7 +223,7 @@ export default function CommentsPage() {
                   type="button"
                   onClick={() => setFilter("all")}
                   aria-pressed={filter === "all"}
-                  className={`h-8 rounded-md border px-3 text-[13px] font-medium ${
+                  className={`h-8 rounded-full border px-3.5 text-[13px] font-medium ${
                     filter === "all"
                       ? "border-foreground bg-foreground text-background"
                       : "border-border-hover text-muted hover:border-foreground hover:text-foreground"
@@ -237,7 +237,7 @@ export default function CommentsPage() {
                     type="button"
                     onClick={() => setFilter(c.id)}
                     aria-pressed={filter === c.id}
-                    className={`h-8 rounded-md border px-3 text-[13px] font-medium ${
+                    className={`h-8 rounded-full border px-3.5 text-[13px] font-medium ${
                       filter === c.id
                         ? "border-foreground bg-foreground text-background"
                         : "border-border-hover text-muted hover:border-foreground hover:text-foreground"

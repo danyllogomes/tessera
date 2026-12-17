@@ -223,7 +223,7 @@ export default function EngagementPage() {
   return (
     <div className="rise space-y-6">
       {data && data.manualAccounts.length > 0 && (
-        <div className="panel flex flex-wrap items-center justify-between gap-3 border-l-[3px] border-l-accent px-5 py-4">
+        <div className="panel flex flex-wrap items-center justify-between gap-3 border-accent/40 px-5 py-4">
           <div className="min-w-0">
             <p className="text-sm font-semibold">
               {t("Proactive mode is off for {accounts}", {
@@ -305,7 +305,7 @@ export default function EngagementPage() {
                 onClick={() => setAction(on ? "all" : id)}
                 aria-pressed={on}
                 title={t(info.hint)}
-                className={`inline-flex h-8 items-center gap-2 rounded-md border px-3 text-[13px] font-medium ${
+                className={`inline-flex h-8 items-center gap-2 rounded-full border px-3.5 text-[13px] font-medium ${
                   on ? "border-foreground bg-foreground text-background" : "border-border-hover text-muted hover:border-foreground hover:text-foreground"
                 }`}
               >

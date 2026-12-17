@@ -74,6 +74,7 @@ export default function Select({
   const [active, setActive] = useState(-1);
   const [place, setPlace] = useState<{ top: number; left: number; min: number; max: number; up: boolean; height: number } | null>(null);
   const [host, setHost] = useState<HTMLElement | null>(null);
+  const [onDark, setOnDark] = useState(false);
   const typed = useRef({ text: "", at: 0 });
 
   const searchable = options.length > 10;
@@ -114,6 +115,8 @@ export default function Select({
   function openList() {
     if (disabled) return;
     setHost((trigger.current?.closest(".app-theme") as HTMLElement | null) ?? document.body);
+    // A picker on the basalt rail opens a basalt list, like the rail around it.
+    setOnDark(Boolean(trigger.current?.closest(".nav-dark, .dark-tokens")));
     setQuery("");
     setActive(Math.max(0, options.findIndex((option) => option.value === value)));
     setOpen(true);
@@ -224,6 +227,12 @@ export default function Select({
   }
 
   function onTriggerKey(event: React.KeyboardEvent) {
+    // The trigger can keep focus while the list is open (a mouse click):
+    // Esc still closes it, and the list keys still move through it.
+    if (open) {
+      onListKey(event);
+      return;
+    }
     if (["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) {
       event.preventDefault();
       openList();
@@ -262,7 +271,7 @@ export default function Select({
         createPortal(
           <div
             ref={panel}
-            className={`ui-select-panel ${place?.up ? "is-up" : ""}`}
+            className={`ui-select-panel ${place?.up ? "is-up" : ""} ${onDark ? "dark-tokens" : ""}`}
             style={{
               position: "fixed",
               left: place?.left ?? -9999,

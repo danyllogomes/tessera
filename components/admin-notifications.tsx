@@ -99,7 +99,7 @@ export function AdminNotifications() {
         <div
           role="dialog"
           aria-label={t("Notifications")}
-          className="rise absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-[10px] border border-border-hover bg-surface p-2 shadow-[var(--shadow-float)]"
+          className="absolute right-0 top-full z-40 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-[16px] glass-pop pop-in origin-top-right p-2"
         >
           <p className="px-2.5 pb-2 pt-1.5 text-xs font-semibold text-muted">{t("Notifications")}</p>
           {items.length ? (

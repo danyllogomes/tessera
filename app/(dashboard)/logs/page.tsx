@@ -125,7 +125,7 @@ export default function LogsPage() {
               type="button"
               onClick={() => handleFilterChange(status)}
               aria-pressed={statusFilter === status}
-              className={`h-8 rounded-md border px-3 text-[13px] font-medium ${
+              className={`h-8 rounded-full border px-3.5 text-[13px] font-medium ${
                 statusFilter === status
                   ? "border-foreground bg-foreground text-background"
                   : "border-border-hover bg-surface text-muted hover:border-foreground hover:text-foreground"

@@ -57,7 +57,7 @@ export default function IntegrationsPage() {
       <h2 className="page-title">{t("API & MCP")}</h2>
       <p className="mt-2 max-w-[65ch] text-[15px] text-muted">{t("Workspace-scoped, read-only keys. No key can modify campaigns or send messages. Only admins and owners can manage keys.")}</p>
     </div>
-    {notice && <p role="alert" className="panel border-l-[3px] border-l-error px-4 py-3 text-sm text-error">{notice}</p>}
+    {notice && <p role="alert" className="panel border-error/40 px-4 py-3 text-sm text-error">{notice}</p>}
     <section className="panel space-y-4 p-5 sm:p-6">
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_12rem]">
         <div className="flex flex-col gap-1.5">
@@ -77,7 +77,7 @@ export default function IntegrationsPage() {
         </div>
       </div>
       <button disabled={busy || !name.trim()} onClick={create} className="btn btn-primary">{t("Create key for {days} days", { days })}</button>
-      {token && <div role="status" className="space-y-3 rounded-[10px] bg-stone p-4">
+      {token && <div role="status" className="space-y-3 rounded-[14px] bg-stone p-4">
         <p className="text-sm text-foreground">{t("Shown once. Store securely; never put keys in URLs, screenshots or shared code.")}</p>
         <input aria-label={t("New service key")} type="password" readOnly value={token} className="ui-field h-10 w-full px-3 font-mono text-sm" />
         <div className="flex flex-wrap gap-2">

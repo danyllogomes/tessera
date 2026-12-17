@@ -73,19 +73,17 @@ export default function TopBar({
 
   return (
     <header
-      className="sticky top-0 z-30 flex items-center justify-between gap-3 px-4 lg:px-8 border-b border-border bg-background"
+      className="sticky top-0 z-30 shrink-0 px-2 pt-2 lg:px-0 lg:pt-0"
       // Installed to the home screen the app starts at the very top of the
       // display, so without this the title sits under the clock and battery.
       // The inset is 0 in a browser tab and on desktop.
-      style={{
-        height: "calc(4rem + env(safe-area-inset-top))",
-        paddingTop: "env(safe-area-inset-top)",
-      }}
+      style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))" }}
     >
+      <div className="glass-bar flex h-14 items-center justify-between gap-3 rounded-[20px] pl-2.5 pr-2 sm:h-16 sm:pl-4 sm:pr-3 lg:pl-5">
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <button
           onClick={onMenuClick}
-          className="lg:hidden shrink-0 grid h-9 w-9 place-items-center rounded-lg border border-border bg-surface text-muted hover:text-foreground"
+          className="lg:hidden shrink-0 grid h-10 w-10 place-items-center rounded-full bg-foreground text-background"
           aria-label={t("Toggle sidebar")}
         >
           <MenuIcon />
@@ -95,7 +93,7 @@ export default function TopBar({
             href={parent.href}
             aria-label={t("Back")}
             title={t("Back")}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-border bg-surface text-muted transition-colors hover:border-border-hover hover:text-foreground"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-border-hover bg-surface/70 text-muted transition-colors hover:border-foreground hover:text-foreground"
           >
             <BackIcon />
           </Link>
@@ -127,6 +125,7 @@ export default function TopBar({
             <span className="hidden sm:inline">{t("Connect Instagram")}</span>
           </ConnectInstagramButton>
         )}
+      </div>
       </div>
     </header>
   );

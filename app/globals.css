@@ -397,6 +397,19 @@ button:not(:disabled):active {
   --color-note-yellow: #e4e3df;
   --color-note-yellow-ink: #6b4a00;
   --shadow-float: 0 10px 28px -6px rgb(31 34 38 / 0.18), 0 2px 6px rgb(31 34 38 / 0.06);
+  /* Glass: paper you can half see through, over the mosaic ground. */
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-bg-strong: rgb(255 255 255 / 0.84);
+  --glass-tile: rgb(255 255 255 / 0.5);
+  --glass-rim: rgb(255 255 255 / 0.85);
+  --glass-edge: rgb(31 34 38 / 0.07);
+  --glass-shadow: 0 18px 40px -24px rgb(31 34 38 / 0.32), 0 2px 6px -2px rgb(31 34 38 / 0.06);
+  --glass-shadow-lift: 0 26px 48px -24px rgb(31 34 38 / 0.4), 0 4px 10px -4px rgb(31 34 38 / 0.08);
+  /* The ground behind the glass: marble, with stone and slate pooling in. */
+  --canvas-wash: radial-gradient(60rem 40rem at 8% -10%, rgb(228 227 223 / 0.95), transparent 70%),
+    radial-gradient(48rem 36rem at 105% 20%, rgb(91 94 102 / 0.16), transparent 70%),
+    radial-gradient(40rem 30rem at 40% 115%, rgb(205 204 199 / 0.7), transparent 70%);
+  --canvas-tiles: rgb(31 34 38 / 0.05);
 }
 .app-theme[data-theme="dark"] {
   --color-control: #74777e;
@@ -408,6 +421,17 @@ button:not(:disabled):active {
   --color-note-yellow: #3a3e45;
   --color-note-yellow-ink: #f0d98a;
   --shadow-float: 0 12px 32px -6px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+  --glass-bg: rgb(40 44 49 / 0.6);
+  --glass-bg-strong: rgb(40 44 49 / 0.88);
+  --glass-tile: rgb(50 54 60 / 0.42);
+  --glass-rim: rgb(255 255 255 / 0.07);
+  --glass-edge: rgb(0 0 0 / 0.3);
+  --glass-shadow: 0 20px 44px -24px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  --glass-shadow-lift: 0 28px 52px -24px rgb(0 0 0 / 0.8), 0 4px 10px -4px rgb(0 0 0 / 0.35);
+  --canvas-wash: radial-gradient(60rem 40rem at 8% -10%, rgb(91 94 102 / 0.38), transparent 70%),
+    radial-gradient(48rem 36rem at 105% 25%, rgb(58 62 69 / 0.7), transparent 70%),
+    radial-gradient(40rem 30rem at 40% 115%, rgb(91 94 102 / 0.22), transparent 70%);
+  --canvas-tiles: rgb(243 243 241 / 0.045);
 }
 @media (prefers-color-scheme: dark) {
   .app-theme[data-theme="system"] {
@@ -420,6 +444,17 @@ button:not(:disabled):active {
     --color-note-yellow: #3a3e45;
     --color-note-yellow-ink: #f0d98a;
     --shadow-float: 0 12px 32px -6px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+    --glass-bg: rgb(40 44 49 / 0.6);
+    --glass-bg-strong: rgb(40 44 49 / 0.88);
+    --glass-tile: rgb(50 54 60 / 0.42);
+    --glass-rim: rgb(255 255 255 / 0.07);
+    --glass-edge: rgb(0 0 0 / 0.3);
+    --glass-shadow: 0 20px 44px -24px rgb(0 0 0 / 0.7), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+    --glass-shadow-lift: 0 28px 52px -24px rgb(0 0 0 / 0.8), 0 4px 10px -4px rgb(0 0 0 / 0.35);
+    --canvas-wash: radial-gradient(60rem 40rem at 8% -10%, rgb(91 94 102 / 0.38), transparent 70%),
+      radial-gradient(48rem 36rem at 105% 25%, rgb(58 62 69 / 0.7), transparent 70%),
+      radial-gradient(40rem 30rem at 40% 115%, rgb(91 94 102 / 0.22), transparent 70%);
+    --canvas-tiles: rgb(243 243 241 / 0.045);
   }
 }
 
@@ -445,7 +480,20 @@ button:not(:disabled):active {
 .app-theme .panel,
 .app-theme .glass,
 .app-theme .glass-strong {
-  border-radius: 10px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-rim);
+  background: var(--glass-bg);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+/* A panel inside a panel is a tile: no second layer of glass. */
+.app-theme .panel .panel {
+  border-radius: 14px;
+  background: var(--glass-tile);
+  box-shadow: 0 0 0 1px var(--glass-edge);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Page heading inside the content area: the top bar already names the page,
@@ -492,12 +540,15 @@ button:not(:disabled):active {
   display: grid;
   gap: 1px;
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-border);
+  border: 1px solid var(--glass-rim);
+  border-radius: 20px;
+  background: var(--glass-edge);
+  box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
 }
 .app-theme .mosaic > * {
-  background: var(--color-surface);
+  background: var(--glass-bg-strong);
   min-width: 0;
 }
 
@@ -507,7 +558,7 @@ button:not(:disabled):active {
   border: 1px solid var(--color-control);
   background: var(--color-surface);
   color: var(--color-foreground);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 .app-theme .ui-field::placeholder {
   color: var(--color-muted);
@@ -550,9 +601,11 @@ button:not(:disabled):active {
 
 .app-theme .ui-select-panel {
   z-index: 70;
-  border: 1px solid var(--color-border-hover);
-  border-radius: 10px;
-  background: var(--color-surface);
+  border: 1px solid var(--glass-rim);
+  border-radius: 14px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   color: var(--color-foreground);
   box-shadow: var(--shadow-float);
   overflow: hidden;
@@ -576,7 +629,7 @@ button:not(:disabled):active {
   gap: 10px;
   min-height: 36px;
   padding: 8px 10px;
-  border-radius: 7px;
+  border-radius: 10px;
   cursor: pointer;
   line-height: 1.25;
 }
@@ -600,8 +653,8 @@ button:not(:disabled):active {
   justify-content: center;
   gap: 8px;
   height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
   white-space: nowrap;
@@ -640,8 +693,8 @@ button:not(:disabled):active {
   align-items: center;
   gap: 6px;
   height: 22px;
-  padding: 0 8px;
-  border-radius: 6px;
+  padding: 0 9px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 500;
   white-space: nowrap;
@@ -835,4 +888,348 @@ button:not(:disabled):active {
   border-radius: 0 2px 2px 0;
   background: var(--color-accent);
 }
+}
+
+/* ------------------------------------------------------------------------
+   Glass layout (Dec 2026). The app floats on a mosaic ground: a dark rail
+   on the left, a glass bar on top, glass panels in a bento grid. The glass
+   is tinted marble on the light theme and basalt on the dark one; the
+   ground behind it carries stone and slate pools and a faint tile joint so
+   the blur has something to show.
+   Shape scale here: 24 px for the leading slab and the rail, 20 px panels,
+   14 px tiles and menus, 12 px fields, pills for buttons and chips.
+   Motion: 160-200 ms for hover and press, 280-360 ms for things that open,
+   decelerating in (out-quint) and accelerating out; transform and opacity
+   only.
+   ------------------------------------------------------------------------ */
+
+.app-theme {
+  --ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* The ground. Fixed layers, so scrolling repaints nothing behind the glass. */
+.app-canvas {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-background);
+}
+.app-canvas::before,
+.app-canvas::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.app-canvas::before {
+  background: var(--canvas-wash);
+}
+/* Tile joints, staggered like a laid floor, fading toward the bottom. */
+.app-canvas::after {
+  background-image:
+    linear-gradient(var(--canvas-tiles) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-tiles) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-tiles) 1px, transparent 1px);
+  background-size: 100% 44px, 88px 88px, 88px 88px;
+  background-position: 0 0, 0 0, 44px 44px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.35) 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.35) 60%, transparent 100%);
+}
+
+@layer components {
+  /* App fields and buttons, rounder than the public site's. */
+  .app-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .app-theme textarea {
+    border-radius: 12px;
+  }
+  .app-theme button.rounded,
+  .app-theme a.rounded,
+  .app-theme button.rounded-lg,
+  .app-theme a.rounded-lg {
+    border-radius: 12px;
+  }
+
+  /* The glass top bar. */
+  .app-theme .glass-bar {
+    border: 1px solid var(--glass-rim);
+    background: var(--glass-bg);
+    box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  /* A popover or floating card: denser glass than a panel. */
+  .app-theme .glass-pop {
+    border: 1px solid var(--glass-rim);
+    background: var(--glass-bg-strong);
+    box-shadow: 0 0 0 1px var(--glass-edge), var(--shadow-float);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
+  }
+
+  /* The dark slab: basalt glass for the one panel that leads the page. */
+  .app-theme .slab {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    color: #f3f3f1;
+    background: rgb(31 34 38 / 0.92);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+  }
+  .app-theme[data-theme="dark"] .slab {
+    background: rgb(72 76 84 / 0.72);
+    border-color: rgb(255 255 255 / 0.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    .app-theme[data-theme="system"] .slab {
+      background: rgb(72 76 84 / 0.72);
+      border-color: rgb(255 255 255 / 0.1);
+    }
+  }
+
+  /* Cards that open something lift on hover and settle on press. */
+  .app-theme .lift {
+    transition:
+      transform 180ms var(--ease-enter),
+      box-shadow 180ms var(--ease-enter),
+      background-color 180ms ease;
+  }
+  @media (hover: hover) {
+    .app-theme .lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px var(--glass-edge), var(--glass-shadow-lift);
+    }
+  }
+  .app-theme .lift:active {
+    transform: translateY(0) scale(0.992);
+    transition-duration: 120ms;
+  }
+
+  /* Capsule columns: a rounded track with the value rising inside it. */
+  .app-theme .capsule {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-stone);
+  }
+  .app-theme .capsule-fill {
+    position: absolute;
+    inset: auto 0 0 0;
+    border-radius: 999px;
+    transform-origin: bottom;
+    animation: grow 520ms var(--ease-enter) both;
+  }
+
+  /* The sidebar is basalt glass in both themes: it carries the dark tokens. */
+  .app-theme .nav-dark,
+  .app-theme .dark-tokens {
+    --color-background: #1f2226;
+    --color-foreground: #f3f3f1;
+    --color-surface: #2c3035;
+    --color-surface-hover: rgb(243 243 241 / 0.08);
+    --color-stone: rgb(243 243 241 / 0.1);
+    --color-border: rgb(243 243 241 / 0.1);
+    --color-border-hover: rgb(243 243 241 / 0.2);
+    --color-muted: #b4b7bd;
+    --color-control: #8a8d94;
+    --color-accent: #ec6a50;
+    --color-accent-hover: #f08670;
+    --color-accent-soft: rgb(236 106 80 / 0.16);
+    --color-on-accent: #1f2226;
+    --color-success: #5fcf8a;
+    --color-error: #ffb4ab;
+    --color-warning: #f2c14e;
+    --glass-bg-strong: rgb(44 48 53 / 0.94);
+    --glass-rim: rgb(255 255 255 / 0.08);
+    --glass-edge: rgb(0 0 0 / 0.3);
+    --shadow-float: 0 18px 40px -10px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+    color: var(--color-foreground);
+    color-scheme: dark;
+  }
+  .app-theme .nav-dark {
+    background: rgb(31 34 38 / 0.9);
+    border: 1px solid rgb(255 255 255 / 0.06);
+    box-shadow: 0 24px 48px -24px rgb(31 34 38 / 0.6);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+    color-scheme: dark;
+  }
+  .app-theme[data-theme="dark"] .nav-dark {
+    background: rgb(44 48 53 / 0.78);
+    border-color: rgb(255 255 255 / 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    .app-theme[data-theme="system"] .nav-dark {
+      background: rgb(44 48 53 / 0.78);
+      border-color: rgb(255 255 255 / 0.08);
+    }
+  }
+
+  /* Current page in the rail: a cinnabar disc, basalt icon (5.6:1). */
+  .app-theme .nav-current {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .app-theme .nav-current svg {
+    color: var(--color-on-accent);
+  }
+
+  /* The label that floats beside a rail icon. */
+  .app-theme .rail-tip {
+    position: fixed;
+    z-index: 80;
+    pointer-events: none;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    color: #f3f3f1;
+    background: #1f2226;
+    box-shadow: var(--shadow-float);
+    transform: translateY(-50%);
+    animation: tip-in 160ms var(--ease-enter) both;
+  }
+}
+
+@keyframes tip-in {
+  from { opacity: 0; transform: translate(-4px, -50%); }
+  to { opacity: 1; transform: translate(0, -50%); }
+}
+
+/* A menu grows out of the thing that opened it. */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.app-theme .pop-in {
+  animation: pop-in 220ms var(--ease-enter) both;
+}
+
+/* Page content arrives in a short cascade: 40 ms between pieces. */
+.app-theme .rise-children > * {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-enter);
+}
+.app-theme .rise-children > *:nth-child(2) { animation-delay: 40ms; }
+.app-theme .rise-children > *:nth-child(3) { animation-delay: 80ms; }
+.app-theme .rise-children > *:nth-child(4) { animation-delay: 120ms; }
+.app-theme .rise-children > *:nth-child(5) { animation-delay: 160ms; }
+.app-theme .rise-children > *:nth-child(6) { animation-delay: 200ms; }
+.app-theme .rise-children > *:nth-child(n + 7) { animation-delay: 240ms; }
+
+/* Theme changes cross-fade through the View Transitions API when there is
+   one; the shell calls document.startViewTransition. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* No backdrop blur in the browser: the glass turns into solid paper. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-theme,
+  .app-theme[data-theme] {
+    --glass-bg: var(--color-surface);
+    --glass-bg-strong: var(--color-surface);
+    --glass-tile: var(--color-background);
+  }
+  .app-theme .nav-dark,
+  .app-theme .slab {
+    background: #1f2226;
+  }
+}
+/* Asked for less transparency: same, by preference. */
+@media (prefers-reduced-transparency: reduce) {
+  .app-theme,
+  .app-theme[data-theme] {
+    --glass-bg: var(--color-surface);
+    --glass-bg-strong: var(--color-surface);
+    --glass-tile: var(--color-background);
+  }
+  .app-theme .panel,
+  .app-theme .mosaic,
+  .app-theme .glass-bar,
+  .app-theme .glass-pop,
+  .app-theme .ui-select-panel,
+  .app-theme .nav-dark,
+  .app-theme .slab {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .app-theme .nav-dark,
+  .app-theme .slab {
+    background: #1f2226;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-theme .lift:hover,
+  .app-theme .lift:active {
+    transform: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* Horizontal bars grow from their start when a panel appears. */
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.app-theme .grow-x {
+  transform-origin: left;
+  animation: grow-x 520ms var(--ease-enter) both;
+}
+
+/* Segmented controls and tab strips (a track with p-1 holding buttons) are
+   pills, like the buttons. Unlayered so it wins over the radius utilities
+   in the markup. */
+.app-theme :is([role="tablist"], [role="radiogroup"]).p-1 {
+  border-radius: 999px;
+}
+.app-theme :is([role="tablist"], [role="radiogroup"]).p-1 > button {
+  border-radius: 999px;
+}
+
+/* A card opening into its page: the shared block grows over 340 ms,
+   decelerating, while the rest of the page cross-fades. */
+::view-transition-group(campaign-card) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(campaign-card) {
+  animation: vt-fade-out 140ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(campaign-card) {
+  animation: vt-fade-in 260ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(campaign-card),
+  ::view-transition-old(campaign-card),
+  ::view-transition-new(campaign-card) {
+    animation: none;
+  }
+}
+
+/* Inside the rail (which already blurs) a nested blur misrenders where the
+   popover leaves the rail, so the rail's popovers are solid basalt. */
+.app-theme .nav-dark .glass-pop {
+  background: #2c3035;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* The rail's own scrollbar: thin and dark, not the system's white bar. */
+.app-theme .nav-dark nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(243 243 241 / 0.18) transparent;
 }

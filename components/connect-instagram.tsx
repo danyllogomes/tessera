@@ -83,14 +83,14 @@ export function ConnectInstagramButton({
       {open &&
         createPortal(
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[rgb(31_34_38/0.4)] p-4 backdrop-blur-[3px]"
             onClick={close}
           >
             <div
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
-              className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[10px] border border-border-hover bg-surface p-6 text-left shadow-[var(--shadow-float)]"
+              className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px] glass-pop pop-in p-6 text-left"
               onClick={(event) => event.stopPropagation()}
             >
               <h2 id={titleId} className="text-base font-semibold text-foreground">
@@ -115,7 +115,7 @@ export function ConnectInstagramButton({
               )}
 
               {app?.ready && app.accountLimitReached && (
-                <p className="mt-3 rounded-[10px] border border-warning/20 bg-warning/10 p-3 text-sm text-warning">
+                <p className="mt-3 rounded-[14px] border border-warning/20 bg-warning/10 p-3 text-sm text-warning">
                   {t("This workspace connects one Instagram account. You can reconnect the one you have; to connect more, it has to be an agency: ask an administrator.")}
                 </p>
               )}

@@ -1272,5 +1272,7 @@
   "Accounts connect through a Meta app the agency owns and reviews.": "Las cuentas se conectan con una app de Meta propia de la agencia, revisada por ella.",
   "Accounts already connected keep using the app that connected them until you reconnect them. Change the app?": "Las cuentas ya conectadas siguen en la app que las conectó hasta que las vuelvas a conectar. ¿Cambiar la app?",
   "Changing the app takes effect on the next connection: reconnect each account to move it.": "El cambio vale desde la próxima conexión: vuelve a conectar cada cuenta para moverla.",
-  "Could not change the app. Try again.": "No se pudo cambiar la app. Inténtalo de nuevo."
+  "Could not change the app. Try again.": "No se pudo cambiar la app. Inténtalo de nuevo.",
+  "Could not load the dashboard. Try again in a moment.": "No se pudo cargar el panel. Inténtalo de nuevo en un momento.",
+  "This month's DMs": "DMs del mes"
 }

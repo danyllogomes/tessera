@@ -101,7 +101,7 @@ export default function ImportCampaignsPage() {
       </div>
 
       {error && (
-        <div role="alert" className="flex items-start gap-2.5 rounded-[10px] border border-error/30 bg-error/10 p-4 text-sm text-error">
+        <div role="alert" className="flex items-start gap-2.5 rounded-[14px] border border-error/30 bg-error/10 p-4 text-sm text-error">
           <svg viewBox="0 0 16 16" aria-hidden className="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round"><circle cx="8" cy="8" r="6.25" /><path d="M8 4.75v3.75M8 11.25v.01" /></svg>
           {error}
         </div>

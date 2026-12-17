@@ -141,12 +141,12 @@ export default function CampaignDetailPage() {
   if (loading) {
     return (
       <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_1fr]" aria-busy="true" aria-label={t("Loading")}>
-        <div className="space-y-4">
+        <div data-card-target="campaign-card" style={{ viewTransitionName: "campaign-card" }} className="space-y-4">
           <div className="loading-block h-6 w-48 rounded bg-stone" />
-          <div className="loading-block h-24 rounded-[10px] bg-stone" />
-          <div className="loading-block h-24 rounded-[10px] bg-stone" />
+          <div className="loading-block h-24 rounded-[14px] bg-stone" />
+          <div className="loading-block h-24 rounded-[14px] bg-stone" />
         </div>
-        <div className="loading-block h-72 rounded-[10px] bg-stone" />
+        <div className="loading-block h-72 rounded-[14px] bg-stone" />
       </div>
     );
   }
@@ -193,8 +193,8 @@ export default function CampaignDetailPage() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_1fr] xl:gap-8">
-      {/* Left: config summary */}
-      <div className="space-y-6">
+      {/* Left: config summary. A campaign card from the list grows into it. */}
+      <div data-card-target="campaign-card" style={{ viewTransitionName: "campaign-card" }} className="space-y-6">
         <div className="flex items-center gap-2">
           <h2 className="truncate text-xl font-semibold tracking-[-0.02em]">{campaign.name}</h2>
           <span className={`tag ${campaign.isActive ? "bg-success/10 text-success" : "text-muted"}`}>
@@ -355,7 +355,7 @@ export default function CampaignDetailPage() {
                 <CampaignKeywords data={insights} />
               </div>
             ) : (
-              <div className="loading-block h-72 rounded-[10px] bg-stone" />
+              <div className="loading-block h-72 rounded-[14px] bg-stone" />
             )}
           </div>
         )}

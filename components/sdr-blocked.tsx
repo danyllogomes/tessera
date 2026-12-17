@@ -59,7 +59,7 @@ export function SdrBlocked({ accountId, canManage }: { accountId: string; canMan
             className="ui-field w-full px-3 py-2 text-sm"
           />
           {query.trim().length >= 2 && (
-            <ul className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-[10px] border border-border-hover bg-surface shadow-[var(--shadow-float)]">
+            <ul className="absolute inset-x-0 top-full z-10 mt-1 overflow-hidden rounded-[16px] glass-pop pop-in origin-top">
               {matches.length === 0 ? (
                 <li className="px-3 py-2.5 text-xs text-muted">
                   {t("Nobody found. Only people who already commented or wrote to this account show up.")}
@@ -86,11 +86,11 @@ export function SdrBlocked({ accountId, canManage }: { accountId: string; canMan
       {blocked === null ? (
         <div className="loading-block mt-5 h-20" />
       ) : blocked.length === 0 ? (
-        <p className="mt-5 rounded-[10px] border border-dashed border-border px-5 py-8 text-center text-sm text-muted">
+        <p className="mt-5 rounded-[14px] border border-dashed border-border px-5 py-8 text-center text-sm text-muted">
           {t("Nobody on the list. The SDR talks to everyone.")}
         </p>
       ) : (
-        <ul className="mt-5 divide-y divide-border rounded-[10px] border border-border">
+        <ul className="mt-5 divide-y divide-border rounded-[14px] border border-border">
           {blocked.map((person) => (
             <li key={person.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
               <span className="truncate font-medium">{name(person)}</span>

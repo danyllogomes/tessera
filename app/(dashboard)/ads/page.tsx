@@ -184,7 +184,7 @@ export default function AdsPage() {
       </div>
 
       {noLinks && (
-        <div className="panel flex flex-wrap items-center justify-between gap-3 border-l-[3px] border-l-accent px-5 py-4">
+        <div className="panel flex flex-wrap items-center justify-between gap-3 border-accent/40 px-5 py-4">
           <p className="min-w-0 text-sm">
             {t("No ad account connected: here are the conversations, leads and clients by the ad they came from. Spend and cost appear once the ad account is connected.")}
           </p>

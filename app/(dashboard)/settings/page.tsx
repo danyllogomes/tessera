@@ -160,8 +160,8 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="space-y-6" aria-busy="true">
-        <div className="loading-block h-10 w-80 max-w-full rounded-[10px] bg-stone" />
-        <div className="loading-block h-64 rounded-[10px] bg-stone" />
+        <div className="loading-block h-10 w-80 max-w-full rounded-[14px] bg-stone" />
+        <div className="loading-block h-64 rounded-[14px] bg-stone" />
       </div>
     );
   }
@@ -183,7 +183,7 @@ export default function SettingsPage() {
 
       <div
         role="tablist"
-        className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-[10px] bg-stone p-1"
+        className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-[14px] bg-stone p-1"
       >
         {tabs.map(([id, name]) => (
           <button
@@ -275,7 +275,7 @@ export default function SettingsPage() {
                 {accounts.map((account) => (
                   <div
                     key={account.id}
-                    className="flex flex-col gap-3 rounded-[10px] border border-border bg-background/60 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    className="flex flex-col gap-3 rounded-[14px] border border-border bg-background/60 p-4 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div>
                       <p className="text-sm font-semibold text-foreground">
@@ -374,7 +374,7 @@ export default function SettingsPage() {
                   {membersData.invitations.map((invitation) => (
                     <div
                       key={invitation.id}
-                      className="flex flex-col gap-3 rounded-[10px] border border-border bg-background/60 p-3 sm:flex-row sm:items-center sm:justify-between"
+                      className="flex flex-col gap-3 rounded-[14px] border border-border bg-background/60 p-3 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-foreground">

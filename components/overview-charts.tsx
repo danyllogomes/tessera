@@ -115,7 +115,7 @@ export function LegendItem({ color, label }: { color: string; label: string }) {
 
 export function TooltipBox({ title, rows }: { title: string; rows: Array<{ color?: string; label: string; value: string }> }) {
   return (
-    <div className="rounded-lg border border-border-hover bg-surface px-3 py-2 text-xs shadow-[var(--shadow-float)]">
+    <div className="rounded-[12px] glass-pop px-3 py-2 text-xs">
       <p className="text-muted">{title}</p>
       {rows.map((row) => (
         <p key={row.label} className="mt-1 flex items-center gap-2 text-foreground">

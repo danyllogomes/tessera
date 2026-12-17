@@ -269,7 +269,7 @@ function UserAdministration({
       {creating && (
         <form
           onSubmit={createUser}
-          className="mt-5 grid gap-3 rounded-[10px] border border-border bg-background/60 p-4 sm:grid-cols-2"
+          className="mt-5 grid gap-3 rounded-[14px] border border-border bg-background/60 p-4 sm:grid-cols-2"
         >
           <label className="grid gap-1 text-xs font-medium text-muted">
             {t("Email")}
@@ -673,7 +673,7 @@ function WorkspaceAdministration({
       {creating && (
         <form
           onSubmit={createAgency}
-          className="mt-5 grid gap-3 rounded-[10px] border border-border bg-background/60 p-4"
+          className="mt-5 grid gap-3 rounded-[14px] border border-border bg-background/60 p-4"
         >
           <label className="grid gap-1 text-xs font-medium text-muted">
             {t("Agency name")}

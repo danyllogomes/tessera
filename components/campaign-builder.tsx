@@ -640,11 +640,11 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
     return (
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]" aria-busy="true" aria-label={t("Loading")}>
         <div className="space-y-4">
-          <div className="loading-block h-28 rounded-[10px] bg-stone" />
-          <div className="loading-block h-48 rounded-[10px] bg-stone" />
-          <div className="loading-block h-48 rounded-[10px] bg-stone" />
+          <div className="loading-block h-28 rounded-[14px] bg-stone" />
+          <div className="loading-block h-48 rounded-[14px] bg-stone" />
+          <div className="loading-block h-48 rounded-[14px] bg-stone" />
         </div>
-        <div className="loading-block h-[520px] rounded-[10px] bg-stone" />
+        <div className="loading-block h-[520px] rounded-[14px] bg-stone" />
       </div>
     );
   }
@@ -663,7 +663,7 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
   return (
     <div className="space-y-5">
       {importQueue && (
-        <div className="rounded-[10px] border border-border bg-surface px-4 py-3 text-sm shadow-[inset_3px_0_0_var(--color-accent)]">
+        <div className="rounded-[14px] border border-accent/40 bg-surface px-4 py-3 text-sm">
           <span className="font-medium text-foreground">
             {t("Importing {current} of {total}.", { current: importTotal - importQueue.length + 1, total: importTotal })}
           </span>{" "}
@@ -735,12 +735,12 @@ export default function CampaignBuilder({ mode, campaignId }: CampaignBuilderPro
       {/* Left: controls */}
       <div className="min-w-0 space-y-4">
         {error && (
-          <div role="alert" className="rounded-[10px] border border-error/30 bg-error/10 p-3 text-sm text-error">
+          <div role="alert" className="rounded-[14px] border border-error/30 bg-error/10 p-3 text-sm text-error">
             {error}
           </div>
         )}
 
-        <div className="space-y-3 rounded-[10px] border border-border bg-stone p-4 sm:p-5">
+        <div className="space-y-3 rounded-[14px] border border-border bg-stone p-4 sm:p-5">
           <label className="text-sm font-semibold text-foreground">
             {t("Create with AI")}
           </label>

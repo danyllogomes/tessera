@@ -707,7 +707,7 @@ export default function InboxPage() {
                       className={`flex ${m.fromMe ? "justify-end" : "justify-start"}`}
                     >
                       <div
-                        className={`max-w-[75%] rounded-[10px] px-3 py-2 text-sm ${
+                        className={`max-w-[75%] rounded-[14px] px-3 py-2 text-sm ${
                           m.fromMe
                             ? "rounded-br-[4px] bg-foreground text-background"
                             : "rounded-bl-[4px] border border-border bg-surface text-foreground"
@@ -867,7 +867,7 @@ export default function InboxPage() {
                 )}
                 <div className="relative flex items-end gap-2">
                   {questionsOpen && (
-                    <div className="absolute bottom-full left-0 z-20 mb-2 w-[min(28rem,90vw)] rounded-[10px] border border-border-hover bg-surface p-1.5 shadow-[var(--shadow-float)]">
+                    <div className="absolute bottom-full left-0 z-20 mb-2 w-[min(28rem,90vw)] rounded-[16px] glass-pop pop-in origin-bottom-left p-1.5">
                       {qualifying.length === 0 ? (
                         <p className="px-3 py-2 text-xs text-muted">{t("No qualifying questions yet. Add them in SDR Reply.")}</p>
                       ) : (

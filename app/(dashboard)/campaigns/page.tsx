@@ -7,6 +7,7 @@
  * menu to duplicate or delete.
  */
 
+import { openCard } from "@/components/card-transition";
 import { Paged } from "@/components/pagination";
 import { useI18n } from "@/lib/i18n/provider";
 import { useCallback, useEffect, useState } from "react";
@@ -380,8 +381,9 @@ export default function CampaignsPage() {
           return (
           <div
             key={auto.id}
-            onClick={() => router.push(`/campaigns/${auto.id}`)}
-            className="panel cursor-pointer p-4 transition-colors hover:border-border-hover sm:p-5"
+            // The card grows into the campaign's page.
+            onClick={(e) => openCard(e.currentTarget, "campaign-card", () => router.push(`/campaigns/${auto.id}`))}
+            className="panel lift cursor-pointer p-4 sm:p-5"
           >
             {/* Wraps rather than compressing: on a phone the action buttons drop
                 to their own line instead of squeezing the campaign summary. */}
@@ -534,7 +536,7 @@ export default function CampaignsPage() {
                         className="fixed inset-0 z-10"
                         onClick={() => setMenuOpenId(null)}
                       />
-                      <div role="menu" className="absolute right-0 z-20 mt-1.5 w-40 rounded-[10px] border border-border-hover bg-surface p-1 shadow-[var(--shadow-float)]">
+                      <div role="menu" className="absolute right-0 z-20 mt-1.5 w-40 rounded-[16px] glass-pop pop-in origin-top p-1">
                         <button
                           type="button"
                           role="menuitem"

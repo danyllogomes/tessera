@@ -153,7 +153,7 @@ export function AdsSettings({ instagramAccounts }: { instagramAccounts: AccountO
       )}
 
       {view.login && (
-        <div className="mt-5 rounded-[10px] border border-border-hover p-4">
+        <div className="mt-5 rounded-[14px] border border-border-hover p-4">
           <p className="text-sm font-semibold">{t("Which ad accounts should Tessera read?")}</p>
           {view.login.accounts.length === 0 && <p className="mt-2 text-sm text-muted">{t("This login sees no ad account.")}</p>}
           <ul className="-mx-2 mt-2 grid gap-1">

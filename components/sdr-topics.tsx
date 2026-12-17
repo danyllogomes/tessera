@@ -159,7 +159,7 @@ export function SdrTopics({
         </div>
 
         {canManage && (
-          <div className="rounded-[10px] bg-ai-soft/60 p-4">
+          <div className="rounded-[14px] bg-ai-soft/60 p-4">
             <p className="text-sm font-medium text-ai">{t("Write with AI")}</p>
             <div className="mt-3 flex gap-2">
               <input
@@ -326,13 +326,13 @@ export function SdrTopics({
       </div>
 
       {mine.length === 0 ? (
-        <p className="mt-6 rounded-[10px] border border-dashed border-border px-5 py-10 text-center text-sm text-muted">
+        <p className="mt-6 rounded-[14px] border border-dashed border-border px-5 py-10 text-center text-sm text-muted">
           {t("No product or topic yet. Without one the SDR uses only the general guidelines.")}
         </p>
       ) : (
         <ul className="mt-5 space-y-3">
           {mine.map((topic) => (
-            <li key={topic.id} className="flex items-start justify-between gap-4 rounded-[10px] border border-border p-4">
+            <li key={topic.id} className="flex items-start justify-between gap-4 rounded-[14px] border border-border p-4">
               <div className="min-w-0">
                 <p className="text-sm font-semibold">{topic.name}</p>
                 {topic.whenToUse && <p className="mt-1 text-xs leading-5 text-muted">{topic.whenToUse}</p>}

@@ -51,7 +51,7 @@ export function ProfileCard({
   const site = profile?.website && /^https?:\/\//i.test(profile.website) ? profile.website : null;
 
   return (
-    <section className="profile-card flex min-w-0 flex-1 items-center gap-3.5 rounded-[10px] px-4 py-3 lg:max-w-2xl">
+    <section className="profile-card flex min-w-0 flex-1 items-center gap-3.5 rounded-[14px] px-4 py-3 lg:max-w-2xl">
       <a
         href={`https://www.instagram.com/${handle}/`}
         target="_blank"

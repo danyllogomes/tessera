@@ -170,7 +170,7 @@ export function AccountSyncBadge({ canAddAccount }: { canAddAccount: boolean }) 
         </svg>
       </button>
       {menuOpen && (
-        <div role="menu" className="absolute right-0 top-full z-40 mt-2 w-64 rounded-[10px] border border-border-hover bg-surface p-1 text-sm shadow-[var(--shadow-float)]">
+        <div role="menu" className="absolute right-0 top-full z-40 mt-2 w-64 rounded-[16px] glass-pop pop-in origin-top-right p-1 text-sm">
           <p className="px-2.5 pb-1 pt-1.5 text-xs font-medium text-muted">{t("Connected accounts")}</p>
           {accounts.length > 1 && (
             <button

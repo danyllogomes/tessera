@@ -3,8 +3,9 @@
 /**
  * Sidebar Navigation
  *
- * Grouped navigation. The current page sits on paper with the symbol's tooth
- * in the accent at its left edge.
+ * Grouped navigation on a floating basalt glass rail. The current page is
+ * marked by a cinnabar disc behind its icon; collapsed to icons, the disc is
+ * the whole button and a label floats beside the icon on hover or focus.
  */
 
 import AccountMenu, { type AccountSummary } from "@/components/account-menu";
@@ -13,6 +14,7 @@ import { useI18n } from "@/lib/i18n/provider";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import type { StaticMessageKey } from "@/lib/i18n";
 import {
   ChartIcon,
@@ -167,6 +169,21 @@ export default function Sidebar({
     return () => observer.disconnect();
   }, [measureNav, collapsed, groupsRaw]);
 
+  // The label beside a rail icon. It lives in a portal: the menu scrolls, so
+  // a label inside it would be cut at its edge.
+  const [tip, setTip] = useState<{ text: string; top: number; left: number } | null>(null);
+  const [tipHost, setTipHost] = useState<HTMLElement | null>(null);
+  const asideRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    setTipHost((asideRef.current?.closest(".app-theme") as HTMLElement | null) ?? document.body);
+  }, []);
+  function showTip(event: React.SyntheticEvent<HTMLElement>, text: string) {
+    if (!collapsed || !window.matchMedia("(min-width: 1024px)").matches) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    setTip({ text, top: box.top + box.height / 2, left: box.right + 14 });
+  }
+  const hideTip = () => setTip(null);
+
   // Conversations with a message nobody opened yet.
   const [unread, setUnread] = useState(0);
   useEffect(() => {
@@ -194,23 +211,25 @@ export default function Sidebar({
       {/* Mobile overlay */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/30 lg:hidden"
+          className="fixed inset-0 z-40 bg-[rgb(31_34_38/0.35)] backdrop-blur-[2px] lg:hidden"
           onClick={onClose}
         />
       )}
 
       <aside
+        ref={asideRef}
+        onScroll={hideTip}
         className={`
-          fixed top-0 left-0 z-50 h-dvh w-64 max-w-[85vw] shrink-0 bg-background border-r border-border flex flex-col
-          transition-[transform,width] duration-200 ease-out ${collapsed ? "lg:w-[72px]" : ""}
-          lg:h-full lg:translate-x-0 lg:relative lg:z-40
-          ${isOpen ? "translate-x-0" : "-translate-x-full"}
+          nav-dark fixed bottom-2 left-2 top-2 z-50 flex w-64 max-w-[85vw] shrink-0 flex-col rounded-[24px]
+          transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${collapsed ? "lg:w-[76px]" : ""}
+          lg:relative lg:bottom-auto lg:left-auto lg:top-auto lg:z-40 lg:h-full lg:translate-x-0
+          ${isOpen ? "translate-x-0" : "-translate-x-[calc(100%+1rem)]"}
         `}
       >
         {/* Same reason as the top bar: the drawer is full height, so the
             wordmark would otherwise land under the status bar. */}
         <div
-          className={`flex h-16 shrink-0 items-center pl-6 pr-3 ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
+          className={`flex h-16 shrink-0 items-center pl-5 pr-3 ${collapsed ? "lg:justify-center lg:px-0" : ""}`}
           style={{ boxSizing: "content-box", paddingTop: "env(safe-area-inset-top)" }}
         >
           {/* The logotype without "by Ergon", as the identity sets for inside
@@ -226,7 +245,7 @@ export default function Sidebar({
               title={t("Collapse menu")}
               aria-label={t("Collapse menu")}
               aria-expanded
-              className="ml-auto hidden h-8 w-8 place-items-center rounded-lg text-muted hover:bg-surface-hover hover:text-foreground lg:grid"
+              className="ml-auto hidden h-9 w-9 place-items-center rounded-full text-muted hover:bg-surface-hover hover:text-foreground lg:grid"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-[18px] w-[18px] shrink-0">
               <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
@@ -237,7 +256,7 @@ export default function Sidebar({
           )}
         </div>
 
-        <nav ref={navRef} onScroll={measureNav} aria-label={t("Main menu")} className={`flex-1 space-y-1 overflow-y-auto overflow-x-hidden px-3 pb-4 pt-3 ${collapsed ? "lg:space-y-3" : ""}`}>
+        <nav ref={navRef} onScroll={() => { measureNav(); hideTip(); }} aria-label={t("Main menu")} className={`flex-1 space-y-1 overflow-y-auto overflow-x-hidden px-3 pb-4 pt-2 ${collapsed ? "lg:space-y-2 lg:px-2" : ""}`}>
           {navGroups.map((group, index) => {
             const hasCurrent = group.items.some((item) => isCurrent(item.href));
             const open = chosen[group.label] ?? hasCurrent;
@@ -255,7 +274,7 @@ export default function Sidebar({
                   </div>
                   <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out group-hover/soon:grid-rows-[1fr] group-focus-within/soon:grid-rows-[1fr]">
                     <div className="overflow-hidden">
-                      <div id={`${groupId}-soon`} role="note" className="mx-1 mb-2 mt-1 rounded-[10px] border border-accent/30 bg-accent/5 p-3">
+                      <div id={`${groupId}-soon`} role="note" className="mx-1 mb-2 mt-1 rounded-[14px] border border-accent/30 bg-accent/5 p-3">
                         <p className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
                           <SparkIcon className="h-4 w-4 shrink-0 text-accent" />
                           {t("AI agents, coming soon")}
@@ -290,7 +309,7 @@ export default function Sidebar({
                 onClick={() => saveGroup(group.label, !open)}
                 aria-expanded={open}
                 aria-controls={groupId}
-                className={`flex h-8 w-full items-center gap-2 rounded-lg px-3 text-xs font-medium text-muted hover:bg-surface-hover hover:text-foreground ${rail}`}
+                className={`flex h-8 w-full items-center gap-2 rounded-full px-3 text-xs font-medium text-muted hover:bg-surface-hover hover:text-foreground ${rail}`}
               >
                 <span className="flex-1 text-left">{t(group.label)}</span>
                 {closedUnread && <span aria-label={t("Unread")} className="h-2 w-2 rounded-full bg-accent" />}
@@ -298,7 +317,7 @@ export default function Sidebar({
                   <path d="m9 6 6 6-6 6" />
                 </svg>
               </button>
-              {collapsed && index > 0 && <div className="mx-3 mb-3 hidden border-t border-border lg:block" />}
+              {collapsed && index > 0 && <div className="mx-4 mb-2 hidden border-t border-border lg:block" />}
               {/* In the icon rail every group shows its icons. */}
               <div id={groupId} className={open ? "space-y-0.5" : collapsed ? "hidden space-y-0.5 lg:block" : "hidden"}>
               {group.items.map((item) => {
@@ -310,20 +329,30 @@ export default function Sidebar({
                     href={item.href}
                     onClick={onClose}
                     aria-current={isActive ? "page" : undefined}
-                    title={collapsed ? t(item.label) : undefined}
-                    className={`relative flex h-9 items-center gap-3 rounded-lg px-3 text-sm ${collapsed ? "lg:justify-center lg:px-0" : ""} ${
+                    aria-label={collapsed ? t(item.label) : undefined}
+                    onMouseEnter={(event) => showTip(event, t(item.label))}
+                    onFocus={(event) => showTip(event, t(item.label))}
+                    onMouseLeave={hideTip}
+                    onBlur={hideTip}
+                    className={`relative flex h-10 items-center gap-3 rounded-full pl-1.5 pr-3 text-sm ${collapsed ? "lg:mx-auto lg:h-11 lg:w-11 lg:justify-center lg:p-0" : ""} ${
                       isActive
-                        ? "bg-surface font-medium text-foreground shadow-[inset_0_0_0_1px_var(--color-border)]"
+                        ? `bg-surface-hover font-medium text-foreground ${collapsed ? "lg:bg-accent lg:text-on-accent" : ""}`
                         : "text-muted hover:bg-surface-hover hover:text-foreground"
                     }`}
                   >
-                    {isActive && <span aria-hidden className="nav-tooth" />}
-                    <ItemIcon className={`h-[18px] w-[18px] ${isActive ? "text-foreground" : ""}`} />
+                    <span
+                      aria-hidden
+                      className={`grid h-7 w-7 shrink-0 place-items-center rounded-full transition-colors duration-200 ${
+                        isActive ? `bg-accent text-on-accent ${collapsed ? "lg:bg-transparent" : ""}` : ""
+                      }`}
+                    >
+                      <ItemIcon className="h-[18px] w-[18px]" />
+                    </span>
                     <span className={rail}>{t(item.label)}</span>
                     {item.href === "/inbox" && unread > 0 && (
                       <span
                         aria-label={t("Unread")}
-                        className={`${collapsed ? "lg:absolute lg:right-1 lg:top-0.5 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px]" : ""} ml-auto grid h-5 min-w-5 place-items-center rounded-md bg-accent px-1.5 text-[11px] font-semibold tabular-nums text-on-accent`}
+                        className={`${collapsed ? "lg:absolute lg:-right-0.5 lg:-top-0.5 lg:h-4 lg:min-w-4 lg:px-1 lg:text-[10px] lg:ring-2 lg:ring-[#1f2226]" : ""} ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[11px] font-semibold tabular-nums text-on-accent`}
                       >
                         {unread > 99 ? "99+" : unread}
                       </span>
@@ -338,20 +367,20 @@ export default function Sidebar({
           {/* On a short screen the list scrolls: this fade sits on the last visible
               row, so it reads as "more below" instead of being cut by the footer. */}
           {moreBelow && (
-            <div aria-hidden className="pointer-events-none sticky bottom-0 !mt-0 -mx-3 h-6 bg-gradient-to-t from-background to-transparent" />
+            <div aria-hidden className="pointer-events-none sticky bottom-0 !mt-0 -mx-3 h-6 bg-gradient-to-t from-[rgb(31_34_38/0.9)] to-transparent" />
           )}
         </nav>
 
         {/* Expanding the rail: the header holds only the symbol there. */}
         {collapsed && (
-          <div className="hidden border-t border-border px-3 py-2 lg:block">
+          <div className="hidden border-t border-border px-2 py-2 lg:block">
             <button
               type="button"
               onClick={onToggleCollapsed}
               title={t("Expand menu")}
               aria-label={t("Expand menu")}
               aria-expanded={false}
-              className="flex h-9 w-full items-center justify-center rounded-lg text-muted hover:bg-surface-hover hover:text-foreground"
+              className="mx-auto flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-surface-hover hover:text-foreground"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="h-[18px] w-[18px] shrink-0">
               <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
@@ -364,6 +393,13 @@ export default function Sidebar({
 
         <AccountMenu account={account} compact={collapsed} />
       </aside>
+
+      {tip && tipHost && createPortal(
+        <span aria-hidden className="rail-tip" style={{ top: tip.top, left: tip.left }}>
+          {tip.text}
+        </span>,
+        tipHost,
+      )}
     </>
   );
 }
